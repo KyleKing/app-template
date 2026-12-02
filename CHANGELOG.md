@@ -1,3 +1,9 @@
+## v1.3.0 (2026-12-02)
+
+### Feat
+
+- **copier**: delete deno files on update to v1
+
 ## v1.2.0 (2026-11-13)
 
 ### Feat
