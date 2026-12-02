@@ -14,6 +14,15 @@ _skip_if_exists:
 _tasks:
   - git init
 
+_migrations:
+  - version: v1.0.0
+    command:
+      - sh
+      - -c
+      - |
+        rm -f deno.json deno.lock
+        echo "Deno was replaced by Node 26 and pnpm. Follow docs/migrating-to-node.md in https://github.com/KyleKing/app-template"
+
 _message_after_copy: |
   The '{{ project_name }}' app has been initialized!
 
