@@ -56,7 +56,7 @@ tools = new {
     resolverName = "actions/checkout"
     sites = new {
       actionPin("actions/checkout", ciYml, 1)
-      actionPin("actions/checkout", rootCiYml, 2)
+      actionPin("actions/checkout", rootCiYml, 3)
       actionPin("actions/checkout", rootBumpYml, 1)
       actionPin("actions/checkout", rootFreshnessYml, 1)
       actionPin("actions/checkout", pkgFreshnessYml, 1)
@@ -120,7 +120,7 @@ tools = new {
     resolverName = "jdx/mise-action"
     sites = new {
       actionPin("jdx/mise-action", ciYml, 1)
-      actionPin("jdx/mise-action", rootCiYml, 1)
+      actionPin("jdx/mise-action", rootCiYml, 2)
       actionPin("jdx/mise-action", rootFreshnessYml, 1)
       actionPin("jdx/mise-action", pkgFreshnessYml, 1)
     }
@@ -142,7 +142,6 @@ tools = new {
     resolverName = "astral-sh/setup-uv"
     sites = new {
       actionPin("astral-sh/setup-uv", rootCiYml, 1)
-      actionPin("astral-sh/setup-uv", rootFreshnessYml, 1)
     }
   }
   ["typos"] = new {
