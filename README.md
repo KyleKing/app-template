@@ -51,6 +51,10 @@ copier copy --trust gh:kyleking/app-template your-project-name
 
 Add a new page by writing a `.vto` file under `src/templates/pages/` and registering it in `src/routes.ts`. Add a stylesheet by dropping it in `styles/components/`; `scripts/build-css.ts` globs the directory, so no list needs editing. Same for `shared/*.ts` and `scripts/build-shared.ts`.
 
+## Git object format
+
+This template has no `git_object_format` question and assumes a sha1 repository. A sha256 repository needs `GIT_DEFAULT_HASH=sha256` for `copier update`, and a sha1 repository cannot switch later without a history rewrite. See [git-object-format.md](https://github.com/KyleKing/my_go_template/blob/main/docs/git-object-format.md).
+
 ## Development
 
 Rendered output for every case in [ctt.toml](./ctt.toml) is committed under `.ctt/`, so a template change shows up as a reviewable diff of generated projects:
