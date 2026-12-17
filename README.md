@@ -57,6 +57,8 @@ This template has no `git_object_format` question and assumes a sha1 repository.
 
 ## Development
 
+This repository is trunk-based: commit small Conventional Commits straight to `main` and push, with no feature branches or pull requests for the maintainer's own changes. The push is the release step, because the Bump Version workflow cuts a release for every `feat` or `fix` commit, so fetch and rebase before pushing. Contributors other than the maintainer fork the repository and open a pull request. Generated projects have no release workflow.
+
 Rendered output for every case in [ctt.toml](./ctt.toml) is committed under `.ctt/`, so a template change shows up as a reviewable diff of generated projects:
 
 ```sh
