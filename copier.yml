@@ -91,5 +91,5 @@ copyright_date:
 hk_version:
   type: str
   help: hk git-hooks framework version pinned in hk.pkl and mise
-  default: "2.12.0"
+  default: "2.16.0"
   when: false
