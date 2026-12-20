@@ -23,6 +23,7 @@ Run `pnpm check` and `pnpm test` before reporting work as done.
 - Node permissions (`--permission`, `--allow-*`) are explicit in `dev` and `prod`. Do not broaden them without need
 - Node runs `.ts` directly, so use erasable syntax only (no enums, namespaces, or parameter properties) and write the `.ts` extension on relative imports. Import project modules through `#src/*` and `#shared/*`
 - The maintainer works trunk-based on `main`: no feature branches and no pull requests for personal projects. Commit small Conventional Commits straight to `main` and push. Contributors other than the maintainer fork the repository and open a pull request
+- The `owner-main-only` pre-commit step refuses a commit on any other branch when `origin` belongs to the local `gh` login. `jj git push` runs no git hooks, so jj users are covered by this convention only
 
 This file is template-owned and `copier update` keeps it current. Put project-specific guidance in `AGENTS.local.md` (loaded below when present) or in a nested `AGENTS.md` scoped to its directory.
 
