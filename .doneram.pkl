@@ -9,6 +9,8 @@
 amends "package://github.com/kyleking/doneram/releases/download/v3.2.4/doneram@3.2.4#/Config.pkl"
 import "package://github.com/kyleking/doneram/releases/download/v3.2.4/doneram@3.2.4#/Config.pkl"
 
+validate = "pnpm install --frozen-lockfile && pnpm test && pnpm check"
+
 /// Brings the rendered .ctt output back in sync after any patch.
 afterPatch = "mise run ctt"
 
@@ -58,8 +60,8 @@ tools = new {
       actionPin("actions/checkout", ciYml, 1)
       actionPin("actions/checkout", rootCiYml, 3)
       actionPin("actions/checkout", rootBumpYml, 1)
-      actionPin("actions/checkout", rootFreshnessYml, 1)
-      actionPin("actions/checkout", pkgFreshnessYml, 1)
+      actionPin("actions/checkout", rootFreshnessYml, 2)
+      actionPin("actions/checkout", pkgFreshnessYml, 2)
     }
   }
   ["create-github-app-token"] = new {
@@ -77,8 +79,8 @@ tools = new {
   ["doneram"] = new {
     resolver = "github-action"
     resolverName = "kyleking/doneram"
-    sites = new { actionPin("kyleking/doneram", rootFreshnessYml, 1)
-      actionPin("kyleking/doneram", pkgFreshnessYml, 1) }
+    sites = new { actionPin("kyleking/doneram", rootFreshnessYml, 2)
+      actionPin("kyleking/doneram", pkgFreshnessYml, 2) }
   }
   ["doneram-schema"] = new {
     resolver = "github-release"
@@ -101,6 +103,7 @@ tools = new {
       new Config.Site {
         file = rootFreshnessYml
         pattern = #"version: v([\d.]+)"#
+        expect = 2
       }
     }
   }
@@ -121,8 +124,8 @@ tools = new {
     sites = new {
       actionPin("jdx/mise-action", ciYml, 1)
       actionPin("jdx/mise-action", rootCiYml, 2)
-      actionPin("jdx/mise-action", rootFreshnessYml, 1)
-      actionPin("jdx/mise-action", pkgFreshnessYml, 1)
+      actionPin("jdx/mise-action", rootFreshnessYml, 2)
+      actionPin("jdx/mise-action", pkgFreshnessYml, 2)
     }
   }
   ["pkl"] = new {
